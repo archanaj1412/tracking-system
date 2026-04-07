@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Order Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><i class="fas fa-box"></i> Order Tracking System</h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="track-section">
+            <h2>Track Your Order</h2>
+            
+            <div class="search-box">
+                <input type="text" id="orderId" placeholder="Enter your Order ID" 
+                       class="input-field">
+                <button id="trackBtn" class="btn btn-primary">Track Order</button>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <div id="orderDetails" class="order-details" style="display: none;">
+                <div class="order-header">
+                    <h3>Order #<span id="displayOrderId"></span></h3>
+                    <p>Amount: ₹<span id="displayAmount"></span></p>
+                </div>
+
+                <!-- Timeline Progress -->
+                <div class="timeline">
+                    <div class="timeline-item" id="ordered">
+                        <div class="timeline-marker">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Ordered</h4>
+                            <p id="orderedTime"></p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" id="shipped">
+                        <div class="timeline-marker">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Shipped</h4>
+                            <p id="shippedTime"></p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" id="outfordelivery">
+                        <div class="timeline-marker">
+                            <i class="fas fa-map-location-dot"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Out for Delivery</h4>
+                            <p id="outfordeliveryTime"></p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" id="delivered">
+                        <div class="timeline-marker">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Delivered</h4>
+                            <p id="deliveredTime"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Status Card -->
+                <div class="status-card">
+                    <h4>Current Status</h4>
+                    <p class="status-text"><strong id="currentStatus"></strong></p>
+                    <p class="location-text"><i class="fas fa-map-pin"></i> <span id="currentLocation"></span></p>
+                    <p class="description-text" id="currentDescription"></p>
+                </div>
+
+                <!-- Estimated Delivery -->
+                <div class="estimated-delivery">
+                    <h4>Estimated Delivery</h4>
+                    <p id="estimatedDelivery" class="delivery-date"></p>
+                </div>
+
+                <!-- Status History -->
+                <div class="status-history">
+                    <h4>Status History</h4>
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Order Tracking System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/validation.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>

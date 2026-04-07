@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Order Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><i class="fas fa-box"></i> Admin Dashboard</h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="#analytics">Analytics</a></li>
+                    <li><a href="#orders">Orders</a></li>
+                    <li><a href="#" onclick="logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- Analytics Section -->
+        <section id="analytics" class="analytics-section">
+            <h2>Analytics Dashboard</h2>
+            
+            <div class="analytics-grid">
+                <div class="card metric-card">
+                    <h3>Total Orders</h3>
+                    <p class="metric-value" id="totalOrders">0</p>
+                </div>
+                <div class="card metric-card">
+                    <h3>Pending Orders</h3>
+                    <p class="metric-value" id="pendingOrders">0</p>
+                </div>
+                <div class="card metric-card">
+                    <h3>Delivered Orders</h3>
+                    <p class="metric-value" id="deliveredOrders">0</p>
+                </div>
+                <div class="card metric-card">
+                    <h3>Total Revenue</h3>
+                    <p class="metric-value" id="totalRevenue">₹0</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-box">
+                    <canvas id="orderChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Management Section -->
+        <section id="orders" class="orders-section">
+            <h2>Order Management</h2>
+
+            <!-- Create Order -->
+            <div class="card create-order">
+                <h3>Create New Order</h3>
+                <form id="createOrderForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Customer ID:</label>
+                            <input type="number" id="customerId" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Amount:</label>
+                            <input type="number" id="totalAmount" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estimated Delivery:</label>
+                            <input type="datetime-local" id="estimatedDelivery" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Order</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Update Status -->
+            <div class="card update-status">
+                <h3>Update Order Status</h3>
+                <form id="updateStatusForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Order ID:</label>
+                            <input type="number" id="updateOrderId" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status:</label>
+                            <select id="statusSelect" required>
+                                <option value="">Select Status</option>
+                                <option value="ORDERED">Ordered</option>
+                                <option value="SHIPPED">Shipped</option>
+                                <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+                                <option value="DELIVERED">Delivered</option>
+                                <option value="CANCELLED">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Location:</label>
+                            <input type="text" id="locationInput">
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <input type="text" id="descriptionInput">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Status</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="message" class="message"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Order Tracking System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/validation.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
